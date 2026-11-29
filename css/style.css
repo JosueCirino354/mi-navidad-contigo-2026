@@ -1,11 +1,13 @@
+
 /* MI NAVIDAD CONTIGO 2026 */
-/* Estilos principales del calendario */
 
 :root {
-    --lila: #c8a8e9;
+    --lila: #d9c2f0;
     --morado: #8060a8;
+    --morado-oscuro: #50366e;
     --blanco: #ffffff;
     --dorado: #e8c879;
+    --fondo: #fbf7ff;
 }
 
 * {
@@ -14,7 +16,110 @@
 
 body {
     margin: 0;
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    color: var(--morado-oscuro);
+    background:
+        radial-gradient(circle at top, #eee1fa, transparent 55%),
+        var(--fondo);
+}
+
+#inicio {
+    width: min(1100px, 94%);
+    margin: auto;
+    padding: 55px 15px 35px;
+}
+
+.encabezado {
+    text-align: center;
+    padding: 30px 10px 45px;
+}
+
+.etiqueta {
+    color: var(--morado);
+    letter-spacing: 5px;
+    font-size: 12px;
     font-family: Arial, sans-serif;
-    background: #f8f2ff;
-    color: #62477d;
+}
+
+h1 {
+    color: var(--morado);
+    font-size: clamp(36px, 7vw, 66px);
+    margin: 18px 0;
+}
+
+.subtitulo {
+    font-size: clamp(16px, 3vw, 22px);
+}
+
+.mensaje-bienvenida {
+    margin-top: 28px;
+    color: #9276b1;
+    font-style: italic;
+}
+
+.titulo-calendario {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.titulo-calendario h2 {
+    font-size: 30px;
+    color: var(--morado);
+}
+
+.titulo-calendario p {
+    color: #9276b1;
+}
+
+.contenedor-dias {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.dia {
+    min-height: 115px;
+    border: 1px solid #e5d6f3;
+    border-radius: 18px;
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    box-shadow: 0 5px 15px #8060a814;
+}
+
+.dia-numero {
+    font-size: 30px;
+    color: var(--morado);
+}
+
+.dia-bloqueado {
+    opacity: 0.55;
+}
+
+footer {
+    text-align: center;
+    padding: 45px 0 15px;
+    color: var(--morado);
+}
+
+@media (max-width: 600px) {
+    #inicio {
+        padding-top: 30px;
+    }
+
+    .contenedor-dias {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 9px;
+    }
+
+    .dia {
+        min-height: 95px;
+    }
+
+    .dia-numero {
+        font-size: 25px;
+    }
 }
