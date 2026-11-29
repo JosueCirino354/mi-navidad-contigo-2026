@@ -123,3 +123,43 @@ footer {
         font-size: 25px;
     }
 }
+
+
+/* ==========================================
+   TARJETAS DEL CALENDARIO
+========================================== */
+
+button.dia {
+    width: 100%;
+    font-family: Georgia, serif;
+    cursor: default;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.dia-disponible {
+    border: 1px solid var(--dorado);
+    background: linear-gradient(145deg, #ffffff, #f4eaff);
+    cursor: pointer !important;
+}
+
+.dia-disponible:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 9px 22px #8060a833;
+}
+
+.dia-bloqueado {
+    background: linear-gradient(145deg, #eee5f7, #faf7ff);
+    cursor: not-allowed !important;
+}
+
+.dia-estado {
+    margin-top: 9px;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    color: #9276b1;
+}
+
+.dia:disabled {
+    color: inherit;
+}
+
