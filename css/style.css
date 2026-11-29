@@ -1,62 +1,123 @@
 
-/* MI NAVIDAD CONTIGO 2026 */
+/* ==========================================
+   MI NAVIDAD CONTIGO 2026
+   Diseño navideño romántico en tonos lilas
+========================================== */
 
 :root {
-    --lila: #d9c2f0;
-    --morado: #8060a8;
-    --morado-oscuro: #50366e;
-    --blanco: #ffffff;
-    --dorado: #e8c879;
-    --fondo: #fbf7ff;
+    --lila: #e9dafa;
+    --morado: #956bc0;
+    --morado-oscuro: #573477;
+    --dorado: #e9c779;
+    --blanco: #fffaff;
 }
 
 * {
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
     min-height: 100vh;
+    overflow-x: hidden;
     font-family: Georgia, serif;
     color: var(--morado-oscuro);
+
     background:
-        radial-gradient(circle at top, #eee1fa, transparent 55%),
-        var(--fondo);
+        radial-gradient(circle at 15% 12%, #ffffff 0 2px, transparent 3px),
+        radial-gradient(circle at 80% 25%, #ffffffaa 0 2px, transparent 4px),
+        radial-gradient(circle at 40% 70%, #ffffffaa 0 2px, transparent 4px),
+        radial-gradient(ellipse at top, #d8b9f3, transparent 65%),
+        linear-gradient(145deg, #f2e5ff, #d9c0ef 48%, #f9f1ff);
+    background-size: 130px 150px, 180px 190px, 220px 210px, auto, auto;
+}
+
+/* Destellos decorativos */
+
+body::before {
+    content: "❄       ✨       ❄       ✧       ❄";
+    position: absolute;
+    top: 15px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: #ffffff;
+    font-size: 23px;
+    letter-spacing: 22px;
+    opacity: 0.85;
+    pointer-events: none;
+}
+
+body::after {
+    content: "✦";
+    position: fixed;
+    right: 25px;
+    bottom: 20px;
+    font-size: 55px;
+    color: #fff0bb;
+    opacity: 0.65;
+    pointer-events: none;
 }
 
 #inicio {
+    position: relative;
+    z-index: 1;
     width: min(1100px, 94%);
     margin: auto;
-    padding: 55px 15px 35px;
+    padding: 65px 15px 35px;
 }
+
+/* Encabezado */
 
 .encabezado {
     text-align: center;
-    padding: 30px 10px 45px;
+    padding: 35px 15px 55px;
+    position: relative;
+}
+
+.encabezado::before {
+    content: "🎄";
+    display: block;
+    font-size: 65px;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 5px 8px #8060a844);
 }
 
 .etiqueta {
-    color: var(--morado);
-    letter-spacing: 5px;
-    font-size: 12px;
-    font-family: Arial, sans-serif;
+    color: #fff8db;
+    background: linear-gradient(90deg, #956bc0, #69458d);
+    display: inline-block;
+    padding: 8px 22px;
+    border-radius: 30px;
+    letter-spacing: 4px;
+    font-size: 11px;
+    box-shadow: 0 4px 12px #8060a844;
 }
 
 h1 {
-    color: var(--morado);
+    color: var(--morado-oscuro);
     font-size: clamp(36px, 7vw, 66px);
-    margin: 18px 0;
+    margin: 20px 0;
+    text-shadow: 0 3px 0 #ffffffaa;
 }
 
 .subtitulo {
     font-size: clamp(16px, 3vw, 22px);
+    color: #704c96;
 }
 
 .mensaje-bienvenida {
-    margin-top: 28px;
-    color: #9276b1;
+    margin-top: 25px;
+    color: #956bc0;
     font-style: italic;
+    font-size: 16px;
 }
+
+/* Título del calendario */
 
 .titulo-calendario {
     text-align: center;
@@ -64,50 +125,119 @@ h1 {
 }
 
 .titulo-calendario h2 {
-    font-size: 30px;
-    color: var(--morado);
+    display: inline-block;
+    color: white;
+    background: linear-gradient(100deg, #a77dce, #704b9b);
+    padding: 13px 35px;
+    border-radius: 35px;
+    box-shadow: 0 5px 15px #704b9b55;
+    font-size: 28px;
 }
 
 .titulo-calendario p {
-    color: #9276b1;
+    color: #704c96;
+    font-style: italic;
 }
+
+/* Casillas */
 
 .contenedor-dias {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 15px;
+    gap: 16px;
 }
 
 .dia {
-    min-height: 115px;
-    border: 1px solid #e5d6f3;
-    border-radius: 18px;
-    background: white;
+    position: relative;
+    min-height: 125px;
+    width: 100%;
+    border: 2px solid #ffffff;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #fffaff, #e9dafa);
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
-    box-shadow: 0 5px 15px #8060a814;
+    box-shadow:
+        0 7px 18px #78539b30,
+        inset 0 0 15px #ffffff;
+    transition: transform 0.25s, box-shadow 0.25s;
+    overflow: hidden;
+}
+
+.dia::before {
+    content: "❄";
+    position: absolute;
+    top: 8px;
+    left: 12px;
+    color: #c5a6e4;
+    font-size: 18px;
+}
+
+.dia::after {
+    content: "✧";
+    position: absolute;
+    bottom: 7px;
+    right: 12px;
+    color: #d6b36a;
+    font-size: 20px;
 }
 
 .dia-numero {
-    font-size: 30px;
-    color: var(--morado);
+    font-size: 34px;
+    font-weight: bold;
+    color: var(--morado-oscuro);
+}
+
+.dia-estado {
+    margin-top: 9px;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    color: #956bc0;
 }
 
 .dia-bloqueado {
-    opacity: 0.55;
+    opacity: 0.88;
+    cursor: not-allowed;
 }
+
+.dia-disponible {
+    border-color: var(--dorado);
+    cursor: pointer;
+}
+
+.dia-disponible:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px #704b9b55;
+}
+
+.dia:disabled {
+    color: inherit;
+}
+
+/* Pie de página */
 
 footer {
     text-align: center;
-    padding: 45px 0 15px;
-    color: var(--morado);
+    padding: 45px 0 20px;
+    color: #704c96;
+    font-size: 16px;
 }
+
+/* Adaptación a celulares */
 
 @media (max-width: 600px) {
     #inicio {
-        padding-top: 30px;
+        width: 96%;
+        padding: 35px 8px 25px;
+    }
+
+    .encabezado {
+        padding-bottom: 35px;
+    }
+
+    .encabezado::before {
+        font-size: 48px;
     }
 
     .contenedor-dias {
@@ -116,50 +246,20 @@ footer {
     }
 
     .dia {
-        min-height: 95px;
+        min-height: 100px;
+        border-radius: 15px;
     }
 
     .dia-numero {
-        font-size: 25px;
+        font-size: 26px;
+    }
+
+    .dia-estado {
+        font-size: 10px;
+    }
+
+    .titulo-calendario h2 {
+        font-size: 23px;
+        padding: 12px 20px;
     }
 }
-
-
-/* ==========================================
-   TARJETAS DEL CALENDARIO
-========================================== */
-
-button.dia {
-    width: 100%;
-    font-family: Georgia, serif;
-    cursor: default;
-    transition: transform 0.25s, box-shadow 0.25s;
-}
-
-.dia-disponible {
-    border: 1px solid var(--dorado);
-    background: linear-gradient(145deg, #ffffff, #f4eaff);
-    cursor: pointer !important;
-}
-
-.dia-disponible:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 9px 22px #8060a833;
-}
-
-.dia-bloqueado {
-    background: linear-gradient(145deg, #eee5f7, #faf7ff);
-    cursor: not-allowed !important;
-}
-
-.dia-estado {
-    margin-top: 9px;
-    font-family: Arial, sans-serif;
-    font-size: 11px;
-    color: #9276b1;
-}
-
-.dia:disabled {
-    color: inherit;
-}
-
