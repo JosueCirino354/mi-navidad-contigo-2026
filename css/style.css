@@ -1,0 +1,20 @@
+/* MI NAVIDAD CONTIGO 2026 */
+/* Estilos principales del calendario */
+
+:root {
+    --lila: #c8a8e9;
+    --morado: #8060a8;
+    --blanco: #ffffff;
+    --dorado: #e8c879;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f8f2ff;
+    color: #62477d;
+}
