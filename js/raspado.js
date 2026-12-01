@@ -1,128 +1,100 @@
 
-// ============================================
-// MI NAVIDAD CONTIGO 2026
-// Sistema de tarjetas de raspado y sorpresas
-// ============================================
-
 const sorpresas = {
     1: {
         titulo: "Un comienzo bonito ❤️",
         mensaje: "Quiero que este primer día te recuerde algo: desde que llegaste a mi vida, muchas cosas se sienten más bonitas. Gracias por existir y por hacerme tan feliz."
     },
-
     2: {
         titulo: "Un detalle para ti 🎁",
         mensaje: "Hoy tienes un pequeño detalle preparado con mucho cariño. Porque hasta las cosas más sencillas se vuelven especiales cuando pienso en ti."
     },
-
     3: {
         titulo: "Un recuerdo nuestro 📸",
         mensaje: "Si pudiera guardar un instante para volver a vivirlo una y otra vez, elegiría muchos de los momentos que he compartido contigo. Esta fotografía es uno de mis recuerdos favoritos.",
         imagen: "assets/images/foto-dia-3.jpg"
     },
-
     4: {
         titulo: "Algo bonito para ti 💜",
         mensaje: "Vi este pequeño detalle y pensé en ti. Me encanta encontrar cositas que puedan sacarte una sonrisa, porque tu felicidad también es parte de la mía."
     },
-
     5: {
         titulo: "Una verdad sobre ti ✨",
         mensaje: "No necesitas hacer nada extraordinario para ser especial. Me encantas en tus días buenos, en tus días difíciles y hasta en esos momentos en los que ni tú misma te das cuenta de lo maravillosa que eres."
     },
-
     6: {
         titulo: "Una pequeña sorpresa 🎁",
         mensaje: "Hoy quiero regalarte un poquito de esa ilusión que se siente al abrir algo sin saber exactamente qué encontrarás. Espero que te guste tanto como a mí me gustó prepararlo."
     },
-
     7: {
         titulo: "Pensando en ti 💗",
         mensaje: "Me gusta cuidar de ti, estar pendiente de tus pequeños detalles y encontrar maneras de demostrarte cuánto me importas. Nunca olvides lo valiosa que eres para mí."
     },
-
     8: {
         titulo: "Un mensaje de corazón 💌",
         mensaje: "Si alguna vez dudas de lo mucho que te quiero, recuerda que te elijo incluso en los días complicados. No quiero solamente los momentos bonitos; quiero construir contigo una historia de verdad."
     },
-
     9: {
         titulo: "La protagonista de mi corazón 📸",
         mensaje: "Podría mirar esta fotografía muchas veces y seguir encontrando algo que me encanta de ti. Tienes una manera muy tuya de hacer que todo se vea más bonito.",
         imagen: "assets/images/foto-dia-9.jpg"
     },
-
     10: {
         titulo: "Un detalle escogido para ti 🎁",
         mensaje: "No es necesario que sea una ocasión especial para consentirte. Me gusta pensar en esas pequeñas cosas que pueden hacerte sonreír y recordarte cuánto te quiero."
     },
-
     11: {
         titulo: "Un pedacito de ternura 💜",
         mensaje: "Quiero que nunca pierdas esa parte tan bonita de ti: tu alegría, tus gustos, tus ocurrencias y esa manera tan especial de ser. Me encanta descubrir cada día algo nuevo de ti."
     },
-
     12: {
         titulo: "La mitad de nuestro camino navideño 🎄",
         mensaje: "Ya llegamos a la mitad de estas sorpresas. Y si algo tengo claro es que no necesito una Navidad perfecta: me basta con tener la oportunidad de compartir momentos contigo."
     },
-
     13: {
         titulo: "Hoy también te consiento 🌷",
         mensaje: "Preparé algo pensando en ti. Ojalá cada pequeño detalle de estos días te haga sentir lo importante que eres en mi vida."
     },
-
     14: {
         titulo: "Nuestra pequeña historia 📸",
         mensaje: "Cada fotografía guarda un pedacito de nuestra historia. Algunas veces recuerdo estos momentos y sonrío sin darme cuenta. Qué bonito es tener recuerdos contigo y todavía más bonito saber que nos faltan muchos por crear.",
         imagen: "assets/images/collage-dia-14.jpg"
     },
-
     15: {
         titulo: "Una razón para sonreír 💗",
         mensaje: "No sé cuántas veces te lo he dicho, pero quiero seguir recordándotelo: me siento afortunado de tenerte en mi vida. Gracias por cada sonrisa, cada abrazo y cada momento."
     },
-
     16: {
         titulo: "Un momento para compartir 🎲",
         mensaje: "Hoy la sorpresa es una invitación a compartir algo diferente. Quiero reír contigo, jugar contigo, molestarnos un poquito y disfrutar de esos momentos sencillos que terminan siendo inolvidables."
     },
-
     17: {
         titulo: "Mi lugar favorito ❤️",
         mensaje: "No importa tanto el lugar al que vayamos, sino con quién lo comparto. A tu lado, hasta un día cualquiera puede convertirse en uno de mis recuerdos favoritos."
     },
-
     18: {
         titulo: "Un detalle con mucho cariño 🎁",
         mensaje: "Hay cosas que se preparan pensando en alguien especial. Esta es una de ellas. Espero que cuando la recibas recuerdes que detrás de cada detalle hay alguien que te quiere muchísimo."
     },
-
     19: {
         titulo: "Quiero dedicarte algo 🎥",
         mensaje: "Hay sentimientos que a veces no sé explicar solamente con palabras. Por eso quiero compartir contigo algo especial. Ojalá puedas sentir en cada segundo todo el cariño con el que lo preparé."
     },
-
     20: {
         titulo: "Para que te sientas consentida ❄️",
         mensaje: "Quiero que estés cómoda, que te cuides y que nunca te falte una razón para sonreír. Hoy tienes otro pequeño detalle que escogí pensando en ti."
     },
-
     21: {
         titulo: "Nuestra canción 🎶",
         mensaje: "Hay canciones que dejan de ser solamente canciones cuando empiezan a recordarnos a alguien. Esta tiene un significado especial para mí porque, de alguna manera, me hace pensar en nosotros."
     },
-
     22: {
         titulo: "Lo que deseo contigo 💌",
         mensaje: "Deseo seguir conociéndote, aprender de ti, acompañarte en tus sueños y celebrar tus logros. No quiero que nuestra historia se quede solamente en recuerdos bonitos; quiero que sigamos escribiéndola."
     },
-
     23: {
         titulo: "Mañana es nuestro día especial 🎄",
         mensaje: "Ya casi llegamos al final de este pequeño calendario. Quiero que sepas que cada sorpresa fue preparada pensando en ti. Gracias por permitirme compartir contigo otra Navidad y por ser una parte tan bonita de mi vida."
     },
-
     24: {
         titulo: "Nuestro último día ❤️",
         pasos: [
@@ -158,9 +130,9 @@ const tituloMensaje = document.getElementById("titulo-mensaje");
 const textoSorpresa = document.getElementById("texto-sorpresa");
 const notaModal = document.getElementById("nota-modal");
 
-const contexto = canvasRaspado.getContext("2d", {
-    willReadFrequently: true
-});
+const contexto = canvasRaspado
+    ? canvasRaspado.getContext("2d", { willReadFrequently: true })
+    : null;
 
 const CLAVE_DESCUBIERTOS = "navidadContigo2026_diasDescubiertos";
 
@@ -171,7 +143,7 @@ let pasoActual = 0;
 let escalaCanvas = 1;
 
 // ============================================
-// GUARDAR Y CONSULTAR DÍAS DESCUBIERTOS
+// DÍAS DESCUBIERTOS
 // ============================================
 
 function obtenerDiasDescubiertos() {
@@ -207,7 +179,13 @@ window.tarjetaEstaDescubierta = function(dia) {
 window.abrirTarjetaRaspado = function(dia) {
     dia = Number(dia);
 
-    if (!sorpresas[dia] || !modalRaspado) {
+    if (
+        !sorpresas[dia] ||
+        !modalRaspado ||
+        !canvasRaspado ||
+        !contexto
+    ) {
+        console.error("No se encontraron los elementos de la tarjeta.");
         return;
     }
 
@@ -226,7 +204,8 @@ window.abrirTarjetaRaspado = function(dia) {
     instruccionRaspado.textContent =
         "Descubre tu sorpresa raspando la tarjeta.";
 
-    modalRaspado.classList.add("activo");
+    // CORRECCIÓN: usar la clase que reconoce tu CSS
+    modalRaspado.classList.add("modal-visible");
     modalRaspado.setAttribute("aria-hidden", "false");
 
     document.body.style.overflow = "hidden";
@@ -239,7 +218,7 @@ window.abrirTarjetaRaspado = function(dia) {
 };
 
 // ============================================
-// PREPARAR LA SUPERFICIE DE RASPADO
+// PREPARAR EL RASPADO
 // ============================================
 
 function prepararRaspado() {
@@ -266,12 +245,9 @@ function prepararRaspado() {
     );
 
     contexto.globalCompositeOperation = "source-over";
-
-    // Fondo de la tarjeta
     contexto.fillStyle = "#bca5d8";
     contexto.fillRect(0, 0, ancho, alto);
 
-    // Decoración
     contexto.fillStyle = "#ffffff";
     contexto.font = "bold 24px Georgia";
     contexto.textAlign = "center";
@@ -287,7 +263,7 @@ function prepararRaspado() {
 }
 
 // ============================================
-// RASPAR CON RATÓN O PANTALLA TÁCTIL
+// MOVIMIENTO DEL RASPADO
 // ============================================
 
 function obtenerPosicion(evento) {
@@ -311,9 +287,7 @@ function obtenerPosicion(evento) {
 }
 
 function comenzarRaspado(evento) {
-    if (tarjetaTerminada || !diaActual) {
-        return;
-    }
+    if (tarjetaTerminada || !diaActual) return;
 
     raspando = true;
     raspar(evento);
@@ -349,22 +323,17 @@ function raspar(evento) {
 }
 
 function calcularPorcentajeRaspado() {
-    const ancho = canvasRaspado.width;
-    const alto = canvasRaspado.height;
-
     const imagen = contexto.getImageData(
         0,
         0,
-        ancho,
-        alto
+        canvasRaspado.width,
+        canvasRaspado.height
     );
 
     const datos = imagen.data;
-
     let transparentes = 0;
     let total = 0;
 
-    // Revisar una muestra de píxeles para optimizar
     for (let i = 3; i < datos.length; i += 4 * 16) {
         total++;
 
@@ -381,9 +350,7 @@ function calcularPorcentajeRaspado() {
 function comprobarRaspado() {
     if (tarjetaTerminada) return;
 
-    const porcentaje = calcularPorcentajeRaspado();
-
-    if (porcentaje >= 60) {
+    if (calcularPorcentajeRaspado() >= 60) {
         tarjetaTerminada = true;
         guardarDiaDescubierto(diaActual);
         mostrarContenidoSorpresa();
@@ -391,7 +358,7 @@ function comprobarRaspado() {
 }
 
 // ============================================
-// MOSTRAR LA SORPRESA DESCUBIERTA
+// MOSTRAR EL MENSAJE
 // ============================================
 
 function mostrarContenidoSorpresa() {
@@ -400,9 +367,17 @@ function mostrarContenidoSorpresa() {
     const sorpresa = sorpresas[diaActual];
 
     zonaRaspado.hidden = true;
-    instruccionRaspado.textContent = "¡Sorpresa descubierta! ❤️";
+    instruccionRaspado.textContent =
+        "¡Sorpresa descubierta! ❤️";
 
     contenidoSorpresa.hidden = false;
+
+    // Limpiar imágenes y botones anteriores
+    const elementosAnteriores = contenidoSorpresa.querySelectorAll(
+        ".imagen-sorpresa, #boton-continuar-dia24"
+    );
+
+    elementosAnteriores.forEach(elemento => elemento.remove());
 
     if (diaActual === 24) {
         mostrarPasoDia24();
@@ -412,16 +387,6 @@ function mostrarContenidoSorpresa() {
     tituloMensaje.textContent = sorpresa.titulo;
     textoSorpresa.textContent = sorpresa.mensaje;
 
-    // Eliminar una imagen anterior, si existía
-    const imagenAnterior = contenidoSorpresa.querySelector(
-        ".imagen-sorpresa"
-    );
-
-    if (imagenAnterior) {
-        imagenAnterior.remove();
-    }
-
-    // Incorporar fotografía cuando corresponda
     if (sorpresa.imagen) {
         const imagen = document.createElement("img");
 
@@ -436,11 +401,13 @@ function mostrarContenidoSorpresa() {
         imagen.style.objectFit = "contain";
         imagen.style.margin = "18px auto";
         imagen.style.borderRadius = "14px";
-        imagen.style.boxShadow = "0 5px 18px rgba(0,0,0,0.15)";
+        imagen.style.boxShadow =
+            "0 5px 18px rgba(0,0,0,0.15)";
 
         imagen.onerror = function() {
             this.alt = "No se pudo cargar esta fotografía.";
             this.style.display = "none";
+            console.error("No se pudo cargar la imagen:", this.src);
         };
 
         textoSorpresa.after(imagen);
@@ -448,7 +415,7 @@ function mostrarContenidoSorpresa() {
 }
 
 // ============================================
-// DÍA 24: TRES MOMENTOS ESPECIALES
+// DÍA 24: TRES MOMENTOS
 // ============================================
 
 function mostrarPasoDia24() {
@@ -464,7 +431,6 @@ function mostrarPasoDia24() {
 
     if (!botonContinuar) {
         botonContinuar = document.createElement("button");
-
         botonContinuar.id = "boton-continuar-dia24";
         botonContinuar.type = "button";
 
@@ -484,11 +450,10 @@ function mostrarPasoDia24() {
 
     botonContinuar.style.display = "block";
 
-    if (pasoActual < pasos.length - 1) {
-        botonContinuar.textContent = "Continuar ❤️";
-    } else {
-        botonContinuar.textContent = "Finalizar ❤️";
-    }
+    botonContinuar.textContent =
+        pasoActual < pasos.length - 1
+            ? "Continuar ❤️"
+            : "Finalizar ❤️";
 
     botonContinuar.onclick = function() {
         if (pasoActual < pasos.length - 1) {
@@ -504,13 +469,14 @@ function mostrarPasoDia24() {
 }
 
 // ============================================
-// CERRAR MODAL
+// CERRAR VENTANA
 // ============================================
 
 function cerrarTarjetaRaspado() {
     if (!modalRaspado) return;
 
-    modalRaspado.classList.remove("activo");
+    // CORRECCIÓN: usar la clase que reconoce tu CSS
+    modalRaspado.classList.remove("modal-visible");
     modalRaspado.setAttribute("aria-hidden", "true");
 
     document.body.style.overflow = "";
@@ -536,42 +502,41 @@ if (modalRaspado) {
 }
 
 // ============================================
-// EVENTOS DE RASPADO
+// EVENTOS DEL RATÓN Y PANTALLA TÁCTIL
 // ============================================
 
-canvasRaspado.addEventListener(
-    "mousedown",
-    comenzarRaspado
-);
+if (canvasRaspado) {
+    canvasRaspado.addEventListener(
+        "mousedown",
+        comenzarRaspado
+    );
 
-canvasRaspado.addEventListener(
-    "mousemove",
-    raspar
-);
+    canvasRaspado.addEventListener(
+        "mousemove",
+        raspar
+    );
 
-window.addEventListener(
-    "mouseup",
-    detenerRaspado
-);
+    canvasRaspado.addEventListener(
+        "touchstart",
+        comenzarRaspado,
+        { passive: false }
+    );
 
-canvasRaspado.addEventListener(
-    "touchstart",
-    comenzarRaspado,
-    { passive: false }
-);
+    canvasRaspado.addEventListener(
+        "touchmove",
+        raspar,
+        { passive: false }
+    );
 
-canvasRaspado.addEventListener(
-    "touchmove",
-    raspar,
-    { passive: false }
-);
+    canvasRaspado.addEventListener(
+        "touchend",
+        detenerRaspado
+    );
 
-window.addEventListener(
-    "touchend",
-    detenerRaspado
-);
+    canvasRaspado.addEventListener(
+        "touchcancel",
+        detenerRaspado
+    );
+}
 
-canvasRaspado.addEventListener(
-    "touchcancel",
-    detenerRaspado
-);
+window.addEventListener("mouseup", detenerRaspado);
