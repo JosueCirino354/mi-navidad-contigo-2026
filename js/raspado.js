@@ -19,7 +19,7 @@ const sorpresas = {
     },
     5: {
         titulo: "Una verdad sobre ti ✨",
-        mensaje: "No necesitas hacer nada extraordinario para ser especial. Me encantas en tus días buenos, en tus días difíciles y hasta en esos momentos en los que ni tú misma te das cuenta de lo maravillosa que eres."
+        mensaje: "Eres tan encantadora que incluso en los días difíciles donde no nos llevamos bien te sigo eligiendo, porque aún ahí quiero seguir contigo, eligiendote, porque en lugar de fingir ser alguien más, eres tú misma."
     },
     6: {
         titulo: "Una pequeña sorpresa 🎁",
