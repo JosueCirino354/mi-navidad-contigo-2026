@@ -1,4 +1,9 @@
 
+// ============================================
+// MI NAVIDAD CONTIGO 2026
+// Tarjetas de raspado, fotografías y video
+// ============================================
+
 const sorpresas = {
     1: {
         titulo: "Un comienzo bonito ❤️",
@@ -35,7 +40,7 @@ const sorpresas = {
     },
     9: {
         titulo: "La protagonista de mi corazón 📸",
-        mensaje: "Podría mirar esta fotografía muchas veces y seguir encontrando algo que me encanta de ti. Tienes una manera muy tuya de hacer que todo se vea más bonito.",
+        mensaje: "Podría mirar esta fotografía muchas veces y seguir encontrando algo que me encanta de ti. Es mi favorita. ❤️",
         imagen: "assets/images/foto-dia-9.jpg"
     },
     10: {
@@ -48,7 +53,7 @@ const sorpresas = {
     },
     12: {
         titulo: "La mitad de nuestro camino navideño 🎄",
-        mensaje: "Ya llegamos a la mitad de estas sorpresas. Y si algo tengo claro es que no necesito una Navidad perfecta: me basta con tener la oportunidad de compartir momentos contigo."
+        mensaje: "Ya llegamos a la mitad de estas sorpresas. Y si algo tengo claro es que no necesito una Navidad perfecta: me basta con tener la oportunidad de compartir contigo momentos."
     },
     13: {
         titulo: "Hoy también te consiento 🌷",
@@ -140,7 +145,6 @@ let diaActual = null;
 let raspando = false;
 let tarjetaTerminada = false;
 let pasoActual = 0;
-let escalaCanvas = 1;
 
 // ============================================
 // DÍAS DESCUBIERTOS
@@ -161,6 +165,7 @@ function guardarDiaDescubierto(dia) {
 
     if (!dias.includes(dia)) {
         dias.push(dia);
+
         localStorage.setItem(
             CLAVE_DESCUBIERTOS,
             JSON.stringify(dias)
@@ -204,7 +209,6 @@ window.abrirTarjetaRaspado = function(dia) {
     instruccionRaspado.textContent =
         "Descubre tu sorpresa raspando la tarjeta.";
 
-    // CORRECCIÓN: usar la clase que reconoce tu CSS
     modalRaspado.classList.add("modal-visible");
     modalRaspado.setAttribute("aria-hidden", "false");
 
@@ -226,25 +230,18 @@ function prepararRaspado() {
 
     const ancho = rectangulo.width || 300;
     const alto = 230;
+    const escala = window.devicePixelRatio || 1;
 
-    escalaCanvas = window.devicePixelRatio || 1;
-
-    canvasRaspado.width = ancho * escalaCanvas;
-    canvasRaspado.height = alto * escalaCanvas;
+    canvasRaspado.width = ancho * escala;
+    canvasRaspado.height = alto * escala;
 
     canvasRaspado.style.width = ancho + "px";
     canvasRaspado.style.height = alto + "px";
 
-    contexto.setTransform(
-        escalaCanvas,
-        0,
-        0,
-        escalaCanvas,
-        0,
-        0
-    );
+    contexto.setTransform(escala, 0, 0, escala, 0, 0);
 
     contexto.globalCompositeOperation = "source-over";
+
     contexto.fillStyle = "#bca5d8";
     contexto.fillRect(0, 0, ancho, alto);
 
@@ -331,6 +328,7 @@ function calcularPorcentajeRaspado() {
     );
 
     const datos = imagen.data;
+
     let transparentes = 0;
     let total = 0;
 
@@ -358,7 +356,7 @@ function comprobarRaspado() {
 }
 
 // ============================================
-// MOSTRAR EL MENSAJE
+// MOSTRAR EL CONTENIDO DESCUBIERTO
 // ============================================
 
 function mostrarContenidoSorpresa() {
@@ -367,6 +365,7 @@ function mostrarContenidoSorpresa() {
     const sorpresa = sorpresas[diaActual];
 
     zonaRaspado.hidden = true;
+
     instruccionRaspado.textContent =
         "¡Sorpresa descubierta! ❤️";
 
@@ -374,7 +373,7 @@ function mostrarContenidoSorpresa() {
 
     // Limpiar imágenes y botones anteriores
     const elementosAnteriores = contenidoSorpresa.querySelectorAll(
-        ".imagen-sorpresa, #boton-continuar-dia24"
+        ".imagen-sorpresa, .boton-video-dia19, #boton-continuar-dia24"
     );
 
     elementosAnteriores.forEach(elemento => elemento.remove());
@@ -387,6 +386,7 @@ function mostrarContenidoSorpresa() {
     tituloMensaje.textContent = sorpresa.titulo;
     textoSorpresa.textContent = sorpresa.mensaje;
 
+    // Fotografías de los días 3, 9 y 14
     if (sorpresa.imagen) {
         const imagen = document.createElement("img");
 
@@ -412,10 +412,124 @@ function mostrarContenidoSorpresa() {
 
         textoSorpresa.after(imagen);
     }
+
+    // Botón de video del día 19
+    if (diaActual === 19) {
+        const botonVideo = document.createElement("button");
+
+        botonVideo.className = "boton-video-dia19";
+        botonVideo.type = "button";
+        botonVideo.textContent = "▶ Ver video";
+
+        botonVideo.style.display = "block";
+        botonVideo.style.margin = "25px auto";
+        botonVideo.style.padding = "14px 30px";
+        botonVideo.style.border = "none";
+        botonVideo.style.borderRadius = "30px";
+        botonVideo.style.background = "#8060a8";
+        botonVideo.style.color = "#ffffff";
+        botonVideo.style.fontSize = "17px";
+        botonVideo.style.fontWeight = "bold";
+        botonVideo.style.cursor = "pointer";
+
+        botonVideo.onclick = abrirPantallaVideo;
+
+        contenidoSorpresa.appendChild(botonVideo);
+    }
 }
 
 // ============================================
-// DÍA 24: TRES MOMENTOS
+// REPRODUCTOR DE VIDEO DEL DÍA 19
+// ============================================
+
+function abrirPantallaVideo() {
+    // Evitar crear varias pantallas de video
+    if (document.getElementById("pantalla-video-dia19")) {
+        return;
+    }
+
+    const pantalla = document.createElement("div");
+
+    pantalla.id = "pantalla-video-dia19";
+
+    pantalla.style.position = "fixed";
+    pantalla.style.inset = "0";
+    pantalla.style.zIndex = "99999";
+    pantalla.style.background = "#21172D";
+    pantalla.style.display = "flex";
+    pantalla.style.flexDirection = "column";
+    pantalla.style.alignItems = "center";
+    pantalla.style.justifyContent = "center";
+    pantalla.style.padding = "20px";
+    pantalla.style.boxSizing = "border-box";
+    pantalla.style.overflowY = "auto";
+
+    const encabezado = document.createElement("h2");
+
+    encabezado.textContent = "Una sorpresa para ti ❤️";
+    encabezado.style.color = "#ffffff";
+    encabezado.style.textAlign = "center";
+    encabezado.style.fontFamily = "Georgia, serif";
+    encabezado.style.margin = "0 0 15px";
+    encabezado.style.fontSize = "clamp(20px, 4vw, 30px)";
+
+    const reproductor = document.createElement("div");
+
+    reproductor.style.width = "100%";
+    reproductor.style.maxWidth = "1100px";
+    reproductor.style.aspectRatio = "16 / 9";
+    reproductor.style.maxHeight = "72vh";
+    reproductor.style.margin = "0 auto";
+    reproductor.style.background = "#000000";
+    reproductor.style.borderRadius = "12px";
+    reproductor.style.overflow = "hidden";
+    reproductor.style.flexShrink = "0";
+
+    const iframe = document.createElement("iframe");
+
+    iframe.src =
+        "https://drive.google.com/file/d/1SKv82N1aieq8d9OHNtXwFn1tbq39y4VE/preview";
+
+    iframe.title = "Video especial del día 19";
+    iframe.allow = "autoplay; fullscreen";
+    iframe.allowFullscreen = true;
+
+    iframe.style.width = "100%";
+    iframe.style.height = "100%";
+    iframe.style.border = "0";
+    iframe.style.display = "block";
+
+    reproductor.appendChild(iframe);
+
+    const botonVolver = document.createElement("button");
+
+    botonVolver.type = "button";
+    botonVolver.textContent = "← Volver a mi sorpresa";
+
+    botonVolver.style.marginTop = "20px";
+    botonVolver.style.padding = "13px 25px";
+    botonVolver.style.border = "none";
+    botonVolver.style.borderRadius = "25px";
+    botonVolver.style.background = "#BCA5D8";
+    botonVolver.style.color = "#30203F";
+    botonVolver.style.fontSize = "15px";
+    botonVolver.style.fontWeight = "bold";
+    botonVolver.style.cursor = "pointer";
+    botonVolver.style.flexShrink = "0";
+
+    botonVolver.onclick = function() {
+        pantalla.remove();
+    };
+
+    pantalla.appendChild(encabezado);
+    pantalla.appendChild(reproductor);
+    pantalla.appendChild(botonVolver);
+
+    document.body.appendChild(pantalla);
+}
+
+// ============================================
+// DÍA 24: TRES MOMENTOS ESPECIALES
 // ============================================
 
 function mostrarPasoDia24() {
@@ -431,6 +545,7 @@ function mostrarPasoDia24() {
 
     if (!botonContinuar) {
         botonContinuar = document.createElement("button");
+
         botonContinuar.id = "boton-continuar-dia24";
         botonContinuar.type = "button";
 
@@ -461,7 +576,9 @@ function mostrarPasoDia24() {
             mostrarPasoDia24();
         } else {
             botonContinuar.style.display = "none";
+
             tituloMensaje.textContent = "Te amo, mi amor ❤️";
+
             textoSorpresa.textContent =
                 "Esta Navidad mi deseo es seguir construyendo muchos recuerdos bonitos contigo. Feliz Navidad, mi futura esposa. ❤️";
         }
@@ -469,13 +586,21 @@ function mostrarPasoDia24() {
 }
 
 // ============================================
-// CERRAR VENTANA
+// CERRAR VENTANA DEL CALENDARIO
 // ============================================
 
 function cerrarTarjetaRaspado() {
     if (!modalRaspado) return;
 
-    // CORRECCIÓN: usar la clase que reconoce tu CSS
+    // Cerrar también el reproductor si estuviera abierto
+    const pantallaVideo = document.getElementById(
+        "pantalla-video-dia19"
+    );
+
+    if (pantallaVideo) {
+        pantallaVideo.remove();
+    }
+
     modalRaspado.classList.remove("modal-visible");
     modalRaspado.setAttribute("aria-hidden", "true");
 
@@ -484,6 +609,7 @@ function cerrarTarjetaRaspado() {
     diaActual = null;
     raspando = false;
     tarjetaTerminada = false;
+    pasoActual = 0;
 }
 
 if (botonCerrar) {
