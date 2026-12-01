@@ -31,7 +31,7 @@ const sorpresas = {
     },
     8: {
         titulo: "Un mensaje de corazón 💌",
-        mensaje: "Si alguna vez dudas de lo mucho que te quiero, recuerda que te elijo incluso en los días complicados. No quiero solamente los momentos bonitos; quiero construir contigo una historia de verdad."
+        mensaje: "Si alguna vez dudas de lo mucho que te amo, recuerda que te elijo incluso en los días complicados. No quiero solamente los momentos bonitos; quiero construir contigo una historia de verdad."
     },
     9: {
         titulo: "La protagonista de mi corazón 📸",
