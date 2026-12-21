@@ -1,4 +1,3 @@
-
 // ============================================
 // MI NAVIDAD CONTIGO 2026
 // Tarjetas de raspado, fotografías y video
@@ -89,8 +88,9 @@ const sorpresas = {
         mensaje: "Quiero que estés cómoda, que te cuides y que nunca te falte una razón para sonreír. Hoy tienes otro pequeño detalle que escogí pensando en ti."
     },
     21: {
-        titulo: "Nuestra canción 🎶",
-        mensaje: "Hay canciones que dejan de ser solamente canciones cuando empiezan a recordarnos a alguien. Esta tiene un significado especial para mí porque, de alguna manera, me hace pensar en nosotros."
+        titulo: "Nuestra canción especial ❤️",
+        mensaje: "Hay canciones que dicen lo que a veces las palabras no pueden expresar. Esta es para ti, mi amor. No es una canción nueva, pero espero que siga siendo muy especial para ti, y más aún porque nos recuerda el principio de nuestra historia.\n\nNos recuerda que, a pesar de crecer y de que el tiempo siga pasando, mantenemos lo más importante a nuestro lado: nosotros, juntos.\n\nTe amo mucho, mi amor. ❤️✨",
+        audio: "https://drive.google.com/file/d/1XOc5rvITfBeXpw1BXPdpD7I4kgzazxCO/preview"
     },
     22: {
         titulo: "Lo que deseo contigo 💌",
@@ -371,9 +371,9 @@ function mostrarContenidoSorpresa() {
 
     contenidoSorpresa.hidden = false;
 
-    // Limpiar imágenes y botones anteriores
+    // Limpiar imágenes, botones y reproductores anteriores
     const elementosAnteriores = contenidoSorpresa.querySelectorAll(
-        ".imagen-sorpresa, .boton-video-dia19, #boton-continuar-dia24"
+        ".imagen-sorpresa, .boton-video-dia19, .audio-sorpresa-dia21, #boton-continuar-dia24"
     );
 
     elementosAnteriores.forEach(elemento => elemento.remove());
@@ -435,6 +435,32 @@ function mostrarContenidoSorpresa() {
         botonVideo.onclick = abrirPantallaVideo;
 
         contenidoSorpresa.appendChild(botonVideo);
+    }
+
+    // Reproductor de audio del día 21
+    if (diaActual === 21 && sorpresa.audio) {
+        const contenedorAudio = document.createElement("div");
+
+        contenedorAudio.className = "audio-sorpresa-dia21";
+        contenedorAudio.style.width = "100%";
+        contenedorAudio.style.maxWidth = "500px";
+        contenedorAudio.style.margin = "25px auto 10px";
+        contenedorAudio.style.borderRadius = "14px";
+        contenedorAudio.style.overflow = "hidden";
+
+        const reproductorAudio = document.createElement("iframe");
+
+        reproductorAudio.src = sorpresa.audio;
+        reproductorAudio.title = "Nuestra canción especial";
+        reproductorAudio.allow = "autoplay";
+        reproductorAudio.style.width = "100%";
+        reproductorAudio.style.height = "100px";
+        reproductorAudio.style.border = "0";
+        reproductorAudio.style.display = "block";
+
+        contenedorAudio.appendChild(reproductorAudio);
+
+        contenidoSorpresa.appendChild(contenedorAudio);
     }
 }
 
