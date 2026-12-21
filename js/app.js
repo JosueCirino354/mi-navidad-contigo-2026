@@ -21,7 +21,7 @@ const calendario = {
    Antes de compartir el calendario,
    debe permanecer en false.
 */
-const MODO_PRUEBA = false;
+const MODO_PRUEBA = true;
 
 
 // Obtener la fecha local del dispositivo
