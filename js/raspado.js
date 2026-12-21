@@ -89,7 +89,7 @@ const sorpresas = {
     },
     21: {
         titulo: "Nuestra canción especial ❤️",
-        mensaje: "Hay canciones que dicen lo que a veces las palabras no pueden expresar. Esta es para ti, mi amor. No es una canción nueva, pero espero que siga siendo muy especial para ti, y más aún porque nos recuerda el principio de nuestra historia.\n\nNos recuerda que, a pesar de crecer y de que el tiempo siga pasando, mantenemos lo más importante a nuestro lado: nosotros, juntos.\n\nTe amo mucho, mi amor. ❤️✨",
+        mensaje: "Hay canciones que dicen lo que a veces las palabras no pueden expresar. Esta es para ti, mi amor. No es una canción nueva, pero espero que siga siendo muy especial para ti, y más aún porque nos recuerda el principio de nuestra historia.\n\nNos recuerda que, a pesar de crecer y de que el tiempo siga pasando, mantenemos lo más importante a nuestro lado: Nosotros, Juntos.\n\nTe amo mucho, mi amor. ❤️✨",
         audio: "https://drive.google.com/file/d/1XOc5rvITfBeXpw1BXPdpD7I4kgzazxCO/preview"
     },
     22: {
