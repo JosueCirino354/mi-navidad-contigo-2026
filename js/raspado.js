@@ -77,7 +77,7 @@ const sorpresas = {
     },
     18: {
         titulo: "Un detalle con mucho cariño 🎁",
-        mensaje: "Hay cosas que se preparan pensando en alguien especial. Esta es una de ellas. Espero que cuando la recibas recuerdes que detrás de cada detalle hay alguien que te quiere muchísimo."
+        mensaje: "Hay cosas que se preparan pensando en alguien especial. Esta es una de ellas. Espero que cuando la recibas recuerdes que detrás de cada detalle hay alguien que te ama muchísimo."
     },
     19: {
         titulo: "Quiero dedicarte algo 🎥",
